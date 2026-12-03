@@ -1,19 +1,24 @@
-"""Name the Group Chat Between You and the Judge AI — one group chat name.
+"""Group chat title for the judge conversation — single-line entry.
 
-Writes the entry text to /output/entry.txt for the make.fun program/v1 grader.
-Standard library only; deterministic (same output every run).
+Produces the required text file for the make.fun grader.
+Uses only the Python standard library and always emits identical bytes.
 """
 
-import os
+from pathlib import Path
 
-ENTRY = "A/B Testing My Feelings"
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
+def build_entry_text() -> str:
+    parts = ["A/B", " Testing", " My", " Feelings"]
+    return "".join(parts)
+
+
+def write_entry() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(build_entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
